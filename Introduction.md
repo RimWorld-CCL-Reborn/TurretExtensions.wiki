@@ -1,4 +1,4 @@
-Extended Turret Framework makes use of a new mod extension called 'TurretFrameworkExtension' to open up previously hardcoded or unavailable values to XML, which allows for easy modification of said values. You can create new turrets which are dependent on Extended Turret Framework, or XML patch turrets from other mods to leverage the extended framework.
+Extended Turret Framework makes use of a new mod extension called 'TurretFrameworkExtension' to open up previously hardcoded or unavailable values to XML. This allows for easy modification of said values. You can create new turrets that are dependent on Extended Turret Framework, or XML patch turrets from other mods to utilise the extended framework.
 
 To do either of the above, you'd use XML that's similar to the following:
 #### Making a new turret
