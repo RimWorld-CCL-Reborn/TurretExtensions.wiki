@@ -18,7 +18,7 @@ Here are some points of reference:
 **Default:** false<br>
 **Note:** This is only relevant to turrets with CompProperties_Mannable
 
-By default, manned turrets ignore the accuracy of the colonist that is manning them. With ETF though, manned turrets can be made to use the ShootingAccuracy stat of the manning colonist rather than a constant value which completely ignores the manner. This can be done by setting useMannerShootingAccuracy to true.
+By default, manned turrets ignore the accuracy of the colonist that is manning them. However, with ETF, manned turrets can be made to use the ShootingAccuracy stat of the manning colonist rather than a constant value which completely ignores the user of the turret. This can be done by setting useMannerShootingAccuracy to true.
 
 ### useMannerAimingDelayFactor
 **Type:** bool<br>
