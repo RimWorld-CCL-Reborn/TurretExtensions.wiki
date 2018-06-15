@@ -24,4 +24,17 @@ To do either of the above, you'd use XML that's similar to the following:
     </value>
 </Operation>
 ```
+
+#### A full list of properties that Extended Turret Framework currently opens up, along with their default values:
+```xml
+<li Class="ExtendedTurretFramework.TurretFrameworkExtension">
+    <shootingAccuracy>0.96</shootingAccuracy>
+    <canForceAttack>false</canForceAttack>
+    <useMannerShootingAccuracy>false</useMannerShootingAccuracy>
+    <useMannerAimingDelayFactor>false</useMannerAimingDelayFactor>
+</li>
+```
+
+These are explained more in-depth on the 'Properties' page.
+
 Next: [Properties](https://github.com/XeoNovaDan/ExtendedTurretFramework/wiki/Properties)
