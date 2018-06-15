@@ -26,3 +26,5 @@ By default, manned turrets ignore the accuracy of the colonist that is manning t
 **Note:** This is only relevant to turrets with CompProperties_Mannable
 
 When set to true, and if the manned turret that has this property enabled also has a turretBurstWarmupTime, the manning colonist will affect the warmup time in the same manner that they'd affect the warmup time of a ranged weapon that they'd have equipped.
+
+Next: [An Example](https://github.com/XeoNovaDan/ExtendedTurretFramework/wiki/An-Example)
