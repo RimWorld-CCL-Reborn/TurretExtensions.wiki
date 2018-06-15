@@ -24,4 +24,4 @@ To do either of the above, you'd use XML that's similar to the following:
     </value>
 </Operation>
 ```
-Properties are on the next page...
+Next: [Properties](https://github.com/XeoNovaDan/ExtendedTurretFramework/wiki/Properties)
