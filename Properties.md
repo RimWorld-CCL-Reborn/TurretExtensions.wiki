@@ -1,9 +1,9 @@
-Extended Turret Framework (ETF) opens up the following properties to XML:
+TE opens up the following properties to XML:
 ### shootingAccuracy
 **Type:** float<br>
 **Default:** 0.96
 
-Just like how colonists have a 'Shooting Accuracy' stat when inspecting them (e.g. 95%), turrets in RimWorld also have their own shooting accuracy. Without ETF, this value is a hardcoded 0.96 (96% but in decimal form); with ETF, you can define this value in a turret's ThingDef to be anywhere between 0 to 1 (inclusive) - anything out of this range will be reset to default.
+Just like how colonists have a 'Shooting Accuracy' stat when inspecting them (e.g. 95%), turrets in RimWorld also have their own shooting accuracy. Without TE, this value is a hardcoded 0.96 (96% but in decimal form); with TE, you can define this value in a turret's ThingDef to be anywhere between 0 to 1 (inclusive) - anything out of this range will be reset to default.
 
 Here are some points of reference:
 * 0.7 is the lowest possible accuracy for a pawn
@@ -25,7 +25,7 @@ Setting canForceAttack to true on an automatic turret allows the player to prior
 **Default:** false<br>
 **Note:** This is only relevant to turrets *with* CompProperties_Mannable
 
-By default, manned turrets ignore the accuracy of the colonist that is manning them. However, with ETF, manned turrets can be made to use the ShootingAccuracy stat of the manning colonist rather than a constant value which completely ignores the user of the turret. This can be done by setting useMannerShootingAccuracy to true.
+By default, manned turrets ignore the accuracy of the colonist that is manning them. However, with TE, manned turrets can be made to use the ShootingAccuracy stat of the manning colonist rather than a constant value which completely ignores the user of the turret. This can be done by setting useMannerShootingAccuracy to true.
 
 ### useMannerAimingDelayFactor
 **Type:** bool<br>
