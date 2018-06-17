@@ -1,7 +1,7 @@
-This section of the document will quickly go through the creation of the XML for the long-ranged turret in ETF Turret Expansion, a mod which utilises the Extended Turret Framework.
+This section of the document will quickly go through the creation of the XML for the long-ranged turret in TE Turret Expansion, a mod which utilises the Extended Turret Framework.
 
 #### The Base XML
-First off, we must create the actual turret building ThingDef. For now, we'll do a standard non-ETF def which looks like this:
+First off, we must create the actual turret building ThingDef. For now, we'll do a standard non-TE def which looks like this:
 ```xml
 <ThingDef ParentName="BuildingBase">
     <defName>TurretGunLongRange</defName>
@@ -96,20 +96,15 @@ First off, we must create the actual turret building ThingDef. For now, we'll do
         <turretBurstWarmupTime>1.9</turretBurstWarmupTime>
         <turretTopGraphicPath>Things/Building/Security/TurretLongRange_Top</turretTopGraphicPath>
     </building>
-    <modExtensions>
-        <li Class="ExtendedTurretFramework.TurretFrameworkExtension">
-            <shootingAccuracy>0.98</shootingAccuracy>
-        </li>
-    </modExtensions>
 </ThingDef>
 ```
-#### Utilising Extended Turret Framework
-Now that the standard building def has been created for the long-ranged turret, there is one clear problem: the turret only has a per-tile accuracy of 96%. This means that it'll perform poorly at longer distances. However, thanks to ETF, this turret's accuracy can be increased which'll make it more effective at its intended optimal distances.
+#### Utilising Turret Extensions
+Now that the standard building def has been created for the long-ranged turret, there is one clear problem: the turret only has a per-tile accuracy of 96%. This means that it'll perform poorly at longer distances. However, thanks to TE, this turret's accuracy can be increased which'll make it more effective at its intended optimal distances.
 
 In the case of the long-range turret, its per-tile accuracy was increased to 98% which matches a baseline level 14 shooter. The following XML was added at the end of the ThingDef to achieve this:
 ```xml
     <modExtensions>
-        <li Class="ExtendedTurretFramework.TurretFrameworkExtension">
+        <li Class="TurretExtensions.TurretFrameworkExtension">
             <shootingAccuracy>0.98</shootingAccuracy>
         </li>
     </modExtensions>
@@ -212,7 +207,7 @@ Now that the accuracy modification has been made, this is what the entire XML fo
         <turretTopGraphicPath>Things/Building/Security/TurretLongRange_Top</turretTopGraphicPath>
     </building>
     <modExtensions>
-        <li Class="ExtendedTurretFramework.TurretFrameworkExtension">
+        <li Class="TurretExtensions.TurretFrameworkExtension">
             <shootingAccuracy>0.98</shootingAccuracy>
         </li>
     </modExtensions>
@@ -274,4 +269,4 @@ Now that the accuracy modification has been made, this is what the entire XML fo
 </ThingDef>
 ```
 
-And that concludes the documentation for Extended Turret Framework!
+And that concludes the documentation for Turret Extensions!
