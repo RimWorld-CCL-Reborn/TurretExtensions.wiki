@@ -1,6 +1,6 @@
-[Home](https://github.com/XeoNovaDan/ExtendedTurretFramework/wiki)
+[Home](https://github.com/XeoNovaDan/TurretExtensions/wiki)
 
 **Documentation**<br>
-[Introduction](https://github.com/XeoNovaDan/ExtendedTurretFramework/wiki/Introduction)<br>
-[Properties](https://github.com/XeoNovaDan/ExtendedTurretFramework/wiki/Properties)<br>
-[An Example](https://github.com/XeoNovaDan/ExtendedTurretFramework/wiki/An-Example)
+[Introduction](https://github.com/XeoNovaDan/TurretExtensions/wiki/Introduction)<br>
+[Properties](https://github.com/XeoNovaDan/TurretExtensions/wiki/Properties)<br>
+[An Example](https://github.com/XeoNovaDan/TurretExtensions/wiki/An-Example)
