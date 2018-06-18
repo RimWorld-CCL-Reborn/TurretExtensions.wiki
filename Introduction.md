@@ -1,4 +1,4 @@
-Turret Extensions (TE) introduces a new mod extension called 'TurretFrameworkExtension' to open up previously hardcoded or unavailable values to XML. This allows for easy modification of said values. You can create new turrets that are dependent on TE, or XML patch turrets from other mods to utilise the extended framework.
+Turret Extensions (TE) adds a new mod extension called 'TurretFrameworkExtension' to open up previously hardcoded or unavailable values to XML. This allows for easy modification of said values. You can create new turrets that are dependent on TE, or XML patch turrets from other mods to utilise the extended framework.
 
 To do either of the above, you'd use XML that's similar to the following:
 #### Making a new turret
