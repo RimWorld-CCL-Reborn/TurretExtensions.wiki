@@ -20,7 +20,7 @@ To make a turret upgradable, you'd use XML that's similar to the following:
 #### XML patching an existing turret
 ```xml
 <Operation Class="PatchOperationAdd">
-    <!-- assuming the turret has comps, which it most likely will -->
+    <!-- assuming that the turret has comps, which it most likely will -->
     <xpath>*/ThingDef[defName="SomeExistingTurret"]/comps</xpath>
     <value>
         <li Class="TurretExtensions.CompProperties_Upgradable">
