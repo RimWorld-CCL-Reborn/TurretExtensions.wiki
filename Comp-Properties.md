@@ -7,6 +7,13 @@ The properties for CompUpgradable were briefly outlined at the end of the CompUp
 
 Just like how a building's WorkToBuild is the baseline amount of time in ticks (1/60th of a second) that it takes to make that building before factoring in materials and the constructor, workToUpgrade is the exact same thing but applying to upgrading turrets.
 
+## Work Giver
+#### constructionSkillPrerequisite
+**Type:** int<br>
+**Default:** 0
+
+The minimum construction skill that's required to upgrade the turret.
+
 ## Job Driver
 #### upgradeWorkFactorStuff
 **Type:** bool<br>
