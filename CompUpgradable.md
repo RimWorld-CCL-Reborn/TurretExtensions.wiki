@@ -36,6 +36,9 @@ To make a turret upgradable, you'd use XML that's similar to the following:
     <!-- Costs -->
     <workToUpgrade>3000</workToUpgrade>
 
+    <!-- Work Giver -->
+    <constructionSkillPrerequisite>0</constructionSkillPrerequisite>
+
     <!-- Job Driver -->
     <upgradeWorkFactorStuff>true</upgradeWorkFactorStuff>
     <upgradeFailable>true</upgradeFailable>
