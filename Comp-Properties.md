@@ -19,11 +19,15 @@ If a turret is stuffed, this is how much of that turret's stuff it costs to upgr
 
 Fixed ingredient cost to upgrade a turret, along with the costStuffCount if applicable. You'd set this up in the same way that you'd set up a costList when making a new ThingDef for a turret.
 
+If left unspecified, there won't be any fixed resource costs to upgrade the turret.
+
 #### researchPrerequisites
 **Type:** List\<ResearchProjectDef><br>
 **Default:** null
 
 A list of research projects that are required to upgrade a turret. You'd set this up in the same way that you'd set up researchPrerequisites when making a new ThingDef for a turret.
+
+If left unspecified, there won't be any research requirements to upgrade the turret.
 
 #### workToUpgrade
 **Type:** int<br>
