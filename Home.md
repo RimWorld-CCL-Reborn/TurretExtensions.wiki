@@ -13,6 +13,7 @@ To help you take advantage of the more flexible turret framework, this documenta
 <ul>
 <li><a href=https://github.com/XeoNovaDan/TurretExtensions/wiki/CompUpgradable>CompUpgradable<a></li>
 <li><a href=https://github.com/XeoNovaDan/TurretExtensions/wiki/Comp-Properties>Comp Properties<a></li>
+<li><a href=https://github.com/XeoNovaDan/TurretExtensions/wiki/Upgrade-Example>Upgrade Example<a></li>
 </ul>
 
 As time progresses, more will likely be added to this framework. It's fairly small right now, but it should still open up plenty of possibilities!
