@@ -1,6 +1,6 @@
 This section of the document will quickly go through the creation of the XML for the long-ranged turret in TE Turret Expansion, a mod which utilises the Extended Turret Framework.
 
-#### The Base XML
+### The Base XML
 First off, we must create the actual turret building ThingDef. For now, we'll do a standard non-TE def which looks like this:
 ```xml
 <ThingDef ParentName="BuildingBase">
@@ -98,7 +98,7 @@ First off, we must create the actual turret building ThingDef. For now, we'll do
     </building>
 </ThingDef>
 ```
-#### Utilising Turret Extensions
+### Utilising Turret Extensions
 Now that the standard building def has been created for the long-ranged turret, there is one clear problem: the turret only has a per-tile accuracy of 96%. This means that it'll perform poorly at longer distances. However, thanks to TE, this turret's accuracy can be increased which'll make it more effective at its intended optimal distances.
 
 In the case of the long-range turret, its per-tile accuracy was increased to 98% which matches a baseline level 14 shooter. The following XML was added at the end of the ThingDef to achieve this:
@@ -110,7 +110,7 @@ In the case of the long-range turret, its per-tile accuracy was increased to 98%
     </modExtensions>
 ```
 
-#### The Final XML
+### The Final XML
 Now that the accuracy modification has been made, this is what the entire XML for the turret looks like when everything gets tied together:
 ```xml
 <ThingDef ParentName="BuildingBase">
