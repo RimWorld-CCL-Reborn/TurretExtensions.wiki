@@ -57,7 +57,7 @@ To make a turret upgradable, you'd use XML that's similar to the following:
     <turretBurstWarmupTimeFactor>1</turretBurstWarmupTimeFactor>
     <turretBurstCooldownTimeFactor>1</turretBurstCooldownTimeFactor>
     <shootingAccuracyOffset>0</shootingAccuracyOffset>
-    <mannerShootingAccuracyOffset>0</mannerShootingAccuracyOffset>
+    <mannerShootingAccuracyOffsetOffset>0</mannerShootingAccuracyOffsetOffset>
     <effectiveBarrelDurabilityFactor>1</effectiveBarrelDurabilityFactor>
     <canForceAttack>false</upgradedCanForceAttack>
 
