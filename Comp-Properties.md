@@ -136,6 +136,7 @@ When a pawn mans a turret, their ShootingAccuracy gets increased by this value. 
 #### effectiveBarrelDurabilityFactor
 **Type:** float<br>
 **Default:** 1<br>
+**Note:** *This is only relevant to turrets with CompProperties_Refuelable*
 
 Do note that TE doesn't actually increase the durability of a turret's barrel; it divides the turret's barrel's durability loss per shot by this value. While presented to the user differently, it achieves the same effect, plus there were technical issues going with the more intuitive implementation.
 
