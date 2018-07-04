@@ -130,12 +130,12 @@ An upgraded turret's cooldown time is multiplied by this value.
 
 An upgraded turret's per-tile shooting accuracy (in decimal form) is increased by this value, clamped between 0 and 1.
 
-#### mannerShootingAccuracyOffset
+#### mannerShootingAccuracyOffsetOffset
 **Type:** float<br>
 **Default:** 0<br>
-**Note:** *This is only relevant to turrets with CompProperties_Mannable*
+**Note:** *This is only relevant to turrets with CompProperties_Mannable and useMannerShootingAccuracy*
 
-When a pawn mans a turret, their ShootingAccuracy gets increased by this value. If a turret already has a mannerShootingAccuracyOffset specified through TurretFrameworkExtension, this value will override that one. You'd set this value the same way as if you were making a new TraitDef that affects ShootingAccuracy.
+When a pawn mans a turret, their ShootingAccuracy gets increased by that turret's mannerShootingAccuracyOffset as well as this value.
 
 #### effectiveBarrelDurabilityFactor
 **Type:** float<br>
