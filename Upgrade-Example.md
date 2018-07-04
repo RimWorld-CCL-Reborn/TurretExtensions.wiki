@@ -105,7 +105,7 @@ As upgradability has been implemented in the form of a Comp, you'd make a turret
 </ThingDef>
 ```
 ### Defining the Upgrade
-Setting the costs and benefits of an upgrade is fairly straightforward, and you'd do so in a somewhat similar fashion to making a turret use Turret Extensions' mod extension, albeit with a significantly higher amount of variables that you can freely adjust per def (within reason).
+Setting the costs and benefits of an upgrade is fairly straightforward, and you'd do so in a somewhat similar fashion to making a turret use Turret Extensions' mod extension, albeit with a significantly higher amount of variables that you can freely adjust (within reason) per def!
 
 In the case of the long-ranged turret, upgrading it will improve its accuracy even more, somewhat increase its rather low amount of hit points, as well as improve some other minor things. The cost: a higher power consumption, as well as some plasteel and advanced components.
 ```xml
