@@ -1,4 +1,4 @@
-Turret Extensions (TE) v1.1 also adds a new comp called 'CompUpgradable', a comp that allows for you to make upgradable turrets, both new and existing. CompUpgradable is best used with TurretFrameworkExtension to get the most out of your turrets, but CompUpgradable can also be used without TurretFrameworkExtension.
+Turret Extensions (TE) v1.1 also adds a new comp called 'CompUpgradable', a comp that allows for you to make upgradable turrets, both new and existing. CompUpgradable is best used with TurretFrameworkExtension (I'd recommend [reading here](https://github.com/XeoNovaDan/TurretExtensions/wiki/Introduction) if you haven't already done so) to get the most out of your turrets, but CompUpgradable can also be used without TurretFrameworkExtension.
 
 To make a turret upgradable, you'd use XML that's similar to the following:
 
