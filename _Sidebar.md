@@ -7,4 +7,5 @@
 
 **Upgradable Turrets**<br>
 [CompUpgradable](https://github.com/XeoNovaDan/TurretExtensions/wiki/CompUpgradable)<br>
-[Comp Properties](https://github.com/XeoNovaDan/TurretExtensions/wiki/Comp-Properties)
+[Comp Properties](https://github.com/XeoNovaDan/TurretExtensions/wiki/Comp-Properties)<br>
+[Upgrade Example](https://github.com/XeoNovaDan/TurretExtensions/wiki/Example-Upgrade)
