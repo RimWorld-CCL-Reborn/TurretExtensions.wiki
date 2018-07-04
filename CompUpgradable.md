@@ -34,9 +34,10 @@ To make a turret upgradable, you'd use XML that's similar to the following:
 ```xml
 <li Class="TurretExtensions.CompProperties_Upgradable">
     <!-- Costs -->
-    <workToUpgrade>3000</workToUpgrade>
-
-    <!-- Work Giver -->
+    <costStuffCount>0</costStuffCount>
+    <costList></costList>
+    <researchPrerequisites></researchPrerequisites>
+    <workToUpgrade>1</workToUpgrade>
     <constructionSkillPrerequisite>0</constructionSkillPrerequisite>
 
     <!-- Job Driver -->
@@ -49,12 +50,20 @@ To make a turret upgradable, you'd use XML that's similar to the following:
     <upgradeFailMajorDmgPctMax>0.5</upgradeFailMajorDmgPctMax>
 
     <!-- Results -->
-    <upgradedTurretBurstWarmupTimeFactor>1</upgradedTurretBurstWarmupTimeFactor>
-    <upgradedTurretBurstCooldownTimeFactor>1</upgradedTurretBurstCooldownTimeFactor>
-    <upgradedShootingAccuracyOffset>0</upgradedShootingAccuracyOffset>
-    <upgradedMannerShootingAccuracyOffset>0</upgradedMannerShootingAccuracyOffset>
-    <upgradedBarrelEffectiveDurabilityFactor>1</upgradedBarrelEffectiveDurabilityFactor>
-    <upgradedCanForceAttack>false</upgradedCanForceAttack>
+    <MaxHitPointsFactor>1</MaxHitPointsFactor>
+    <FlammabilityFactor>1</FlammabilityFactor>
+    <basePowerConsumptionFactor>1</basePowerConsumptionFactor>
+    <turretGunDef></turretGunDef>
+    <turretBurstWarmupTimeFactor>1</turretBurstWarmupTimeFactor>
+    <turretBurstCooldownTimeFactor>1</turretBurstCooldownTimeFactor>
+    <shootingAccuracyOffset>0</shootingAccuracyOffset>
+    <mannerShootingAccuracyOffset>0</mannerShootingAccuracyOffset>
+    <effectiveBarrelDurabilityFactor>1</effectiveBarrelDurabilityFactor>
+    <canForceAttack>false</upgradedCanForceAttack>
+
+    <!-- Destroyed -->
+    <baseResouceDropPct>0.75</baseResouceDropPct>
+    <destroyedResourceDropPct>0.25</destroyedResourceDropPct>
 </li>
 ```
 These are explained more in-depth on the 'Comp Properties' page.
