@@ -67,3 +67,5 @@ To make a turret upgradable, you'd use XML that's similar to the following:
 </li>
 ```
 These are explained more in-depth on the 'Comp Properties' page.
+
+Next: [Comp Properties](https://github.com/XeoNovaDan/TurretExtensions/wiki/Comp-Properties)
