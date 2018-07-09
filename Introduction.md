@@ -28,7 +28,6 @@ To do either of the above, you'd use XML that's similar to the following:
 #### A full list of properties that TE currently opens up, along with their default values:
 ```xml
 <li Class="TurretExtensions.TurretFrameworkExtension">
-    <shootingAccuracy>0.96</shootingAccuracy>
     <canForceAttack>false</canForceAttack>
     <useMannerShootingAccuracy>false</useMannerShootingAccuracy>
     <useMannerAimingDelayFactor>false</useMannerAimingDelayFactor>
