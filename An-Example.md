@@ -1,4 +1,4 @@
-**Note:** This is due for a rewrite since the mini-sniper turret no longer relies on Turret Extensions for its basic functionality, as shooting accuracy is no longer hardcoded.
+**Note:** This section is due for a rewrite since the mini-sniper turret no longer relies on Turret Extensions for its basic functionality, as shooting accuracy is no longer hardcoded.
 
 
 ***
