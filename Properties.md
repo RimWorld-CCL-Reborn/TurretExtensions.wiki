@@ -1,17 +1,4 @@
 TE opens up the following properties to XML:
-### shootingAccuracy
-**Type:** float<br>
-**Default:** 0.96
-
-Just like how colonists have a 'Shooting Accuracy' stat when inspecting them (e.g. 95%), turrets in RimWorld also have their own shooting accuracy. Without TE, this value is a hardcoded 0.96 (96% but in decimal form); with TE, you can define this value in a turret's ThingDef to be anywhere between 0 to 1 (inclusive) - anything out of this range will be reset to default.
-
-Here are some points of reference:
-* 0.7 is the lowest possible accuracy for a pawn
-* 0.89 is equivalent to a level 0 shooter
-* 0.98 is equivalent to a level 14 shooter (highest realistically sustainable level without decay-altering mods)
-* 0.99 is equivalent to a level 20 shooter
-* 0.9984 is the highest achievable accuracy in vanilla RimWorld
-* 0.999 is the highest possible accuracy for a pawn
 
 ### canForceAttack
 **Type:** bool<br>
