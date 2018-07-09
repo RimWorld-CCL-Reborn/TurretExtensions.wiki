@@ -1,3 +1,9 @@
+**Note:** This is due for a rewrite since the mini-sniper turret no longer relies on Turret Extensions for its basic functionality, as shooting accuracy is no longer hardcoded.
+
+
+***
+
+
 This section of the document will quickly go through the creation of the XML for the long-ranged turret in TE Turret Expansion, a mod which utilizes the Extended Turret Framework.
 
 ### The Base XML
