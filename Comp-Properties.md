@@ -99,6 +99,12 @@ An upgraded turret's maximum hit points is multiplied by this value.
 
 An upgraded turret's flammability is multiplied by this value.
 
+#### ShootingAccuracyTurretOffset
+**Type:** float<br>
+**Default:** 0
+
+An upgraded turret's per-tile shooting accuracy (ShootingAccuracyTurret stat) is increased by this value.
+
 #### basePowerConsumptionFactor
 **Type:** float<br>
 **Default:** 1<br>
@@ -123,12 +129,6 @@ An upgraded turret's warmup time is multiplied by this value.
 **Default:** 1
 
 An upgraded turret's cooldown time is multiplied by this value.
-
-#### shootingAccuracyOffset
-**Type:** float<br>
-**Default:** 0
-
-An upgraded turret's per-tile shooting accuracy (in decimal form) is increased by this value, clamped between 0 and 1.
 
 #### mannerShootingAccuracyOffsetOffset
 **Type:** float<br>
