@@ -30,6 +30,7 @@ To do either of the above, you'd use XML that's similar to the following:
 <li Class="TurretExtensions.TurretFrameworkExtension">
     <canForceAttack>false</canForceAttack>
     <useMannerShootingAccuracy>false</useMannerShootingAccuracy>
+    <mannerShootingAccuracyOffset>0</mannerShootingAccuracyOffset>
     <useMannerAimingDelayFactor>false</useMannerAimingDelayFactor>
 </li>
 ```
