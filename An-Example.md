@@ -87,7 +87,9 @@ First off, we must create the actual turret building ThingDef. For now, we'll do
 </ThingDef>
 ```
 ### Utilizing Turret Extensions
-Now that the standard building def has been created for the machine gun emplacement, it's possible to have it actually utilize the framework extensions offered by Turret Extensions. In this particular building's case, it was given the ``useMannerShootingAccuracy`` and ``useMannerAimingDelayFactor`` properties so that it actually factors in the manning colonist's shooting accuracy and aiming time stats.
+Now that the standard building def has been created for the machine gun emplacement, it's possible to have it actually utilize the framework extensions offered by Turret Extensions.
+
+In this particular building's case, it was given the ``useMannerShootingAccuracy`` and ``useMannerAimingDelayFactor`` tags so that it actually factors in the manning colonist's Shooting Accuracy and Aiming Time stats. Without these tags, the machine gun emplacement would always behave as if a baseline level 8 shooter was manning it, regardless of how effective at ranged combat the manning person actually was.
 
 The following XML was added to the end of the ThingDef as a result:
 ```xml
