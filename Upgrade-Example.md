@@ -69,18 +69,6 @@ As upgradability has been implemented in the form of a Comp, you'd make a turret
             <outOfFuelMessage>Cannot shoot: Needs new barrel</outOfFuelMessage>
             <fuelIconPath>UI/Overlays/Barrel</fuelIconPath>
         </li>
-        <li Class="TurretExtensions.CompProperties_Upgradable">
-            <costStuffCount>80</costStuffCount>
-            <costList>
-                <ComponentIndustrial>2</ComponentIndustrial>
-            </costList>
-            <researchPrerequisites>
-                <li>GasOperation</li>
-            </researchPrerequisites>
-            <constructionSkillPrerequisite>6</constructionSkillPrerequisite>
-            <MaxHitPointsFactor>1.5</MaxHitPointsFactor>
-            <turretBurstCooldownTimeFactor>0.75</turretBurstCooldownTimeFactor>
-        </li>
     </comps>
     <passability>PassThroughOnly</passability>
     <pathCost>70</pathCost>
