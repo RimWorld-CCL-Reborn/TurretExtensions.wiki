@@ -1,35 +1,33 @@
-Taking the long-ranged turret XML from an example of making a turret use the Extended Turret Framework from Turret Extensions ([see here](https://github.com/XeoNovaDan/TurretExtensions/wiki/An-Example)), this section will quickly go through making that turret upgradable.
+Taking the machine gun emplacement's XML from an example of making a turret use the Extended Turret Framework from Turret Extensions ([see here](https://github.com/XeoNovaDan/TurretExtensions/wiki/An-Example)), this section will quickly go through making that turret upgradable.
 
 As upgradability has been implemented in the form of a Comp, you'd make a turret upgradable by giving the turret's building's ThingDef CompUpgradable.
 
 ### The Current XML
 ```xml
 <ThingDef ParentName="BuildingBase">
-    <defName>TurretGunLongRange</defName>
-    <label>long-ranged turret</label>
-    <description>Precise machining and advanced sensors allow for enhanced ranged capabilities, but still can't be directly controlled. Requires steel to replace its barrel after heavy use.</description>
+    <defName>Turret_MGEmplacement</defName>
+    <label>machine gun emplacement</label>
+    <description>A fixed gun emplacement with a heavy machine gun mounted on top. Lethal, but offers inferior cover to sandbags.</description>
     <thingClass>Building_TurretGun</thingClass>
     <statBases>
-        <MaxHitPoints>70</MaxHitPoints>
+        <MaxHitPoints>250</MaxHitPoints>
         <Flammability>0.7</Flammability>
-        <WorkToBuild>4000</WorkToBuild>
-        <Mass>120</Mass>
-        <Beauty>-20</Beauty>
+        <WorkToBuild>11000</WorkToBuild>
+        <Beauty>-60</Beauty>
     </statBases>
-    <uiIconPath>Things/Building/Security/TurretLongRange_MenuIcon</uiIconPath>
+    <uiIconPath>Things/Building/Security/MachineGunEmplacement_MenuIcon</uiIconPath>
     <uiIconScale>1.80</uiIconScale>
     <constructionSkillPrerequisite>6</constructionSkillPrerequisite>
     <researchPrerequisites>
-        <li>GunTurrets</li>
-        <li>PrecisionRifling</li>
+        <li>GasOperation</li>
     </researchPrerequisites>
-    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>
     <designationCategory>Security</designationCategory>
     <costList>
-        <Steel>90</Steel>
+        <Steel>100</Steel>
         <ComponentIndustrial>6</ComponentIndustrial>
     </costList>
-    <costStuffCount>50</costStuffCount>
+    <costStuffCount>110</costStuffCount>
     <stuffCategories>
         <li>Metallic</li>
     </stuffCategories>
@@ -37,31 +35,23 @@ As upgradability has been implemented in the form of a Comp, you'd make a turret
         <li>PlaceWorker_TurretTop</li>
     </placeWorkers>
     <graphicData>
-        <texPath>Things/Building/Security/TurretLongRange</texPath>
-        <graphicClass>Graphic_Single</graphicClass>
-        <drawSize>(3,3)</drawSize>
+        <texPath>Things/Building/Security/MachineGunEmplacement/MachineGunEmplacement</texPath>
+        <graphicClass>Graphic_Multi</graphicClass>
+        <drawSize>(3.5,1.5)</drawSize>
         <damageData>
-            <rect>(0.2,0.2,0.6,0.6)</rect>
+            <cornerTL>Damage/Corner</cornerTL>
+            <cornerTR>Damage/Corner</cornerTR>
+            <cornerBL>Damage/Corner</cornerBL>
+            <cornerBR>Damage/Corner</cornerBR>
         </damageData>
     </graphicData>
-    <minifiedDef>MinifiedThing</minifiedDef>
     <altitudeLayer>Building</altitudeLayer>
-    <stealable>false</stealable>
-    <rotatable>false</rotatable>
     <tickerType>Normal</tickerType>
     <comps>
-        <li Class="CompProperties_Explosive">
-            <explosiveRadius>2.4</explosiveRadius>
-            <explosiveDamageType>Bomb</explosiveDamageType>
-            <chanceNeverExplodeFromDamage>0.2</chanceNeverExplodeFromDamage>
+        <li Class="CompProperties_Mannable">
+            <manWorkType>Violent</manWorkType>
         </li>
         <li Class="CompProperties_Forbiddable"/>
-        <li Class="CompProperties_Power">
-            <compClass>CompPowerTrader</compClass>
-            <basePowerConsumption>120</basePowerConsumption>
-        </li>
-        <li Class="CompProperties_Flickable"/>
-        <li Class="CompProperties_Breakdownable"/>
         <li Class="CompProperties_Refuelable">
             <fuelLabel>Shots until barrel change</fuelLabel>
             <fuelGizmoLabel>Barrel durability</fuelGizmoLabel>
@@ -70,94 +60,98 @@ As upgradability has been implemented in the form of a Comp, you'd make a turret
                     <li>Steel</li>
                 </thingDefs>
             </fuelFilter>
-            <fuelCapacity>30</fuelCapacity>
+            <fuelCapacity>300</fuelCapacity>
             <initialFuelPercent>1</initialFuelPercent>
-            <autoRefuelPercent>0.1667</autoRefuelPercent>
+            <autoRefuelPercent>0.25</autoRefuelPercent>
             <showFuelGizmo>true</showFuelGizmo>
-            <atomicFueling>true</atomicFueling>
-            <fuelMultiplier>0.5</fuelMultiplier>
+            <fuelMultiplier>3.75</fuelMultiplier>
             <consumeFuelOnlyWhenUsed>true</consumeFuelOnlyWhenUsed>
             <outOfFuelMessage>Cannot shoot: Needs new barrel</outOfFuelMessage>
             <fuelIconPath>UI/Overlays/Barrel</fuelIconPath>
         </li>
+        <li Class="TurretExtensions.CompProperties_Upgradable">
+            <costStuffCount>80</costStuffCount>
+            <costList>
+                <ComponentIndustrial>2</ComponentIndustrial>
+            </costList>
+            <researchPrerequisites>
+                <li>GasOperation</li>
+            </researchPrerequisites>
+            <constructionSkillPrerequisite>6</constructionSkillPrerequisite>
+            <MaxHitPointsFactor>1.5</MaxHitPointsFactor>
+            <turretBurstCooldownTimeFactor>0.75</turretBurstCooldownTimeFactor>
+        </li>
     </comps>
     <passability>PassThroughOnly</passability>
-    <pathCost>50</pathCost>
-    <fillPercent>0.4</fillPercent>
+    <pathCost>70</pathCost>
+    <size>(3,1)</size>
+    <hasInteractionCell>True</hasInteractionCell>
+    <interactionCellOffset>(0,0,-1)</interactionCellOffset>
+    <fillPercent>0.5</fillPercent>
     <castEdgeShadows>true</castEdgeShadows>
     <hasTooltip>true</hasTooltip>
-    <specialDisplayRadius>37</specialDisplayRadius>
-    <thingCategories>
-        <li>BuildingsSecurity</li>
-    </thingCategories>
+    <specialDisplayRadius>30.9</specialDisplayRadius>
     <building>
-        <ai_combatDangerous>true</ai_combatDangerous>
-        <turretGunDef>Gun_TurretLongRange</turretGunDef>
-        <turretBurstCooldownTime>5.15</turretBurstCooldownTime>
-        <turretBurstWarmupTime>1.9</turretBurstWarmupTime>
-        <turretTopGraphicPath>Things/Building/Security/TurretLongRange_Top</turretTopGraphicPath>
+        <turretGunDef>Gun_TurretMGEmplacement</turretGunDef>
+        <turretBurstCooldownTime>3.6</turretBurstCooldownTime>
+        <turretBurstWarmupTime>1.8</turretBurstWarmupTime>
+        <turretTopGraphicPath>Things/Building/Security/MachineGunEmplacement_Top</turretTopGraphicPath>
     </building>
     <modExtensions>
         <li Class="TurretExtensions.TurretFrameworkExtension">
-            <shootingAccuracy>0.98</shootingAccuracy>
+            <useMannerShootingAccuracy>true</useMannerShootingAccuracy>
+            <useMannerAimingDelayFactor>true</useMannerAimingDelayFactor>
         </li>
     </modExtensions>
 </ThingDef>
 ```
 ### Defining the Upgrade
-Setting the costs and benefits of an upgrade is fairly straightforward, and you'd do so in a somewhat similar fashion to making a turret use Turret Extensions' mod extension, albeit with a significantly higher amount of variables that you can freely adjust (within reason) per def!
+Setting the costs and benefits of an upgrade is fairly straightforward, and you'd do so in a somewhat similar fashion to making a turret use Turret Extensions' mod extension, albeit with many more variables that you can freely adjust (within reason) per def to make your turret unique!
 
-In the case of the long-ranged turret, upgrading it will improve its accuracy even more, somewhat increase its rather low amount of hit points, as well as improve some other minor things. The cost: a higher power consumption, as well as some plasteel and advanced components.
+In the case of the machine gun emplacement, upgrading it will simply increase the amount of hit points it has by 50% as well as shorten its cooldown time somewhat. As the scope of this particular upgrade is rather narrow, the cost will also be relatively low: 80 of whatever material the machine gun emplacement is made out of, and 2 components.
+
+To implement this upgrade, the following XML was added to the ``comps`` in the ThingDef:
 ```xml
         <li Class="TurretExtensions.CompProperties_Upgradable">
-            <costStuffCount>50</costStuffCount>
+            <costStuffCount>80</costStuffCount>
             <costList>
-                <Plasteel>15</Plasteel>
-                <ComponentSpacer>2</ComponentSpacer>
+                <ComponentIndustrial>2</ComponentIndustrial>
             </costList>
             <researchPrerequisites>
-                <li>GunTurrets</li>
-                <li>PrecisionRifling</li>
+                <li>GasOperation</li>
             </researchPrerequisites>
-            <workToUpgrade>7200</workToUpgrade>
-            <constructionSkillPrerequisite>8</constructionSkillPrerequisite>
-            <MaxHitPointsFactor>1.25</MaxHitPointsFactor>
-            <basePowerConsumptionFactor>1.5</basePowerConsumptionFactor>
-            <shootingAccuracyOffset>0.00666</shootingAccuracyOffset>
-            <turretBurstWarmupTimeFactor>0.8</turretBurstWarmupTimeFactor>
-            <effectiveBarrelDurabilityFactor>1.33333</effectiveBarrelDurabilityFactor>
+            <constructionSkillPrerequisite>6</constructionSkillPrerequisite>
+            <MaxHitPointsFactor>1.5</MaxHitPointsFactor>
+            <turretBurstCooldownTimeFactor>0.75</turretBurstCooldownTimeFactor>
         </li>
 ```
-### An Upgradable Turret
-Again, putting everything together, this is what an upgradable turret with a good per-tile accuracy looks like:
+### An Upgradable, Proper Manned Turret!
+Combining the new XML above with the old XML that the machine gun emplacement had, we're now left with the following XML which is identical to what's used in TE Turret Expansion:
 ```xml
 <ThingDef ParentName="BuildingBase">
-    <defName>TurretGunLongRange</defName>
-    <label>long-ranged turret</label>
-    <description>Precise machining and advanced sensors allow for enhanced ranged capabilities, but still can't be directly controlled. Requires steel to replace its barrel after heavy use.</description>
+    <defName>Turret_MGEmplacement</defName>
+    <label>machine gun emplacement</label>
+    <description>A fixed gun emplacement with a heavy machine gun mounted on top. Lethal, but offers inferior cover to sandbags.</description>
     <thingClass>Building_TurretGun</thingClass>
     <statBases>
-        <MaxHitPoints>70</MaxHitPoints>
+        <MaxHitPoints>250</MaxHitPoints>
         <Flammability>0.7</Flammability>
-        <WorkToBuild>4000</WorkToBuild>
-        <Mass>120</Mass>
-        <Beauty>-20</Beauty>
+        <WorkToBuild>11000</WorkToBuild>
+        <Beauty>-60</Beauty>
     </statBases>
-    <uiIconPath>Things/Building/Security/TurretLongRange_MenuIcon</uiIconPath>
+    <uiIconPath>Things/Building/Security/MachineGunEmplacement_MenuIcon</uiIconPath>
     <uiIconScale>1.80</uiIconScale>
     <constructionSkillPrerequisite>6</constructionSkillPrerequisite>
     <researchPrerequisites>
-        <li>GunTurrets</li>
-        <li>PrecisionRifling</li>
+        <li>GasOperation</li>
     </researchPrerequisites>
-    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>
     <designationCategory>Security</designationCategory>
     <costList>
-        <Steel>105</Steel>
-        <Plasteel>10</Plasteel>
+        <Steel>100</Steel>
         <ComponentIndustrial>6</ComponentIndustrial>
     </costList>
-    <costStuffCount>90</costStuffCount>
+    <costStuffCount>110</costStuffCount>
     <stuffCategories>
         <li>Metallic</li>
     </stuffCategories>
@@ -165,31 +159,23 @@ Again, putting everything together, this is what an upgradable turret with a goo
         <li>PlaceWorker_TurretTop</li>
     </placeWorkers>
     <graphicData>
-        <texPath>Things/Building/Security/TurretLongRange</texPath>
-        <graphicClass>Graphic_Single</graphicClass>
-        <drawSize>(3,3)</drawSize>
+        <texPath>Things/Building/Security/MachineGunEmplacement/MachineGunEmplacement</texPath>
+        <graphicClass>Graphic_Multi</graphicClass>
+        <drawSize>(3.5,1.5)</drawSize>
         <damageData>
-            <rect>(0.2,0.2,0.6,0.6)</rect>
+            <cornerTL>Damage/Corner</cornerTL>
+            <cornerTR>Damage/Corner</cornerTR>
+            <cornerBL>Damage/Corner</cornerBL>
+            <cornerBR>Damage/Corner</cornerBR>
         </damageData>
     </graphicData>
-    <minifiedDef>MinifiedThing</minifiedDef>
     <altitudeLayer>Building</altitudeLayer>
-    <stealable>false</stealable>
-    <rotatable>false</rotatable>
     <tickerType>Normal</tickerType>
     <comps>
-        <li Class="CompProperties_Explosive">
-            <explosiveRadius>2.4</explosiveRadius>
-            <explosiveDamageType>Bomb</explosiveDamageType>
-            <chanceNeverExplodeFromDamage>0.2</chanceNeverExplodeFromDamage>
+        <li Class="CompProperties_Mannable">
+            <manWorkType>Violent</manWorkType>
         </li>
         <li Class="CompProperties_Forbiddable"/>
-        <li Class="CompProperties_Power">
-            <compClass>CompPowerTrader</compClass>
-            <basePowerConsumption>120</basePowerConsumption>
-        </li>
-        <li Class="CompProperties_Flickable"/>
-        <li Class="CompProperties_Breakdownable"/>
         <li Class="CompProperties_Refuelable">
             <fuelLabel>Shots until barrel change</fuelLabel>
             <fuelGizmoLabel>Barrel durability</fuelGizmoLabel>
@@ -198,54 +184,47 @@ Again, putting everything together, this is what an upgradable turret with a goo
                     <li>Steel</li>
                 </thingDefs>
             </fuelFilter>
-            <fuelCapacity>30</fuelCapacity>
+            <fuelCapacity>300</fuelCapacity>
             <initialFuelPercent>1</initialFuelPercent>
-            <autoRefuelPercent>0.1667</autoRefuelPercent>
+            <autoRefuelPercent>0.25</autoRefuelPercent>
             <showFuelGizmo>true</showFuelGizmo>
-            <atomicFueling>true</atomicFueling>
-            <fuelMultiplier>0.5</fuelMultiplier>
+            <fuelMultiplier>3.75</fuelMultiplier>
             <consumeFuelOnlyWhenUsed>true</consumeFuelOnlyWhenUsed>
             <outOfFuelMessage>Cannot shoot: Needs new barrel</outOfFuelMessage>
             <fuelIconPath>UI/Overlays/Barrel</fuelIconPath>
         </li>
         <li Class="TurretExtensions.CompProperties_Upgradable">
-            <costStuffCount>50</costStuffCount>
+            <costStuffCount>80</costStuffCount>
             <costList>
-                <Plasteel>15</Plasteel>
-                <ComponentSpacer>2</ComponentSpacer>
+                <ComponentIndustrial>2</ComponentIndustrial>
             </costList>
             <researchPrerequisites>
-                <li>GunTurrets</li>
-                <li>PrecisionRifling</li>
+                <li>GasOperation</li>
             </researchPrerequisites>
-            <workToUpgrade>7200</workToUpgrade>
-            <constructionSkillPrerequisite>8</constructionSkillPrerequisite>
-            <MaxHitPointsFactor>1.25</MaxHitPointsFactor>
-            <basePowerConsumptionFactor>1.5</basePowerConsumptionFactor>
-            <shootingAccuracyOffset>0.00666</shootingAccuracyOffset>
-            <turretBurstWarmupTimeFactor>0.8</turretBurstWarmupTimeFactor>
-            <effectiveBarrelDurabilityFactor>1.33333</effectiveBarrelDurabilityFactor>
+            <constructionSkillPrerequisite>6</constructionSkillPrerequisite>
+            <MaxHitPointsFactor>1.5</MaxHitPointsFactor>
+            <turretBurstCooldownTimeFactor>0.75</turretBurstCooldownTimeFactor>
         </li>
     </comps>
     <passability>PassThroughOnly</passability>
-    <pathCost>50</pathCost>
-    <fillPercent>0.4</fillPercent>
+    <pathCost>70</pathCost>
+    <size>(3,1)</size>
+    <hasInteractionCell>True</hasInteractionCell>
+    <interactionCellOffset>(0,0,-1)</interactionCellOffset>
+    <fillPercent>0.5</fillPercent>
     <castEdgeShadows>true</castEdgeShadows>
     <hasTooltip>true</hasTooltip>
-    <specialDisplayRadius>37</specialDisplayRadius>
-    <thingCategories>
-        <li>BuildingsSecurity</li>
-    </thingCategories>
+    <specialDisplayRadius>30.9</specialDisplayRadius>
     <building>
-        <ai_combatDangerous>true</ai_combatDangerous>
-        <turretGunDef>Gun_TurretLongRange</turretGunDef>
-        <turretBurstCooldownTime>5.15</turretBurstCooldownTime>
-        <turretBurstWarmupTime>1.9</turretBurstWarmupTime>
-        <turretTopGraphicPath>Things/Building/Security/TurretLongRange_Top</turretTopGraphicPath>
+        <turretGunDef>Gun_TurretMGEmplacement</turretGunDef>
+        <turretBurstCooldownTime>3.6</turretBurstCooldownTime>
+        <turretBurstWarmupTime>1.8</turretBurstWarmupTime>
+        <turretTopGraphicPath>Things/Building/Security/MachineGunEmplacement_Top</turretTopGraphicPath>
     </building>
     <modExtensions>
         <li Class="TurretExtensions.TurretFrameworkExtension">
-            <shootingAccuracy>0.98</shootingAccuracy>
+            <useMannerShootingAccuracy>true</useMannerShootingAccuracy>
+            <useMannerAimingDelayFactor>true</useMannerAimingDelayFactor>
         </li>
     </modExtensions>
 </ThingDef>
