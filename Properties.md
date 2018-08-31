@@ -12,7 +12,14 @@ Setting canForceAttack to true on an automatic turret allows the player to prior
 **Default:** false<br>
 **Note:** This is only relevant to turrets *with* CompProperties_Mannable
 
-By default, manned turrets ignore the accuracy of the colonist that is manning them. However, with TE, manned turrets can be made to use the ShootingAccuracy stat of the manning colonist rather than a constant value which completely ignores the user of the turret. This can be done by setting useMannerShootingAccuracy to true.
+By default, manned turrets ignore the accuracy of the colonist that is manning them. However, with TE, manned turrets can be made to use the ShootingAccuracyPawn stat of the manning colonist rather than a constant value which completely ignores the user of the turret. This can be done by setting useMannerShootingAccuracy to true.
+
+### mannerShootingAccuracyOffset
+**Type:** float<br>
+**Default:** 0<br>
+**Note:** This is only relevant to turrets *with* CompProperties_Mannable.
+
+When a colonist mans a turret, their ShootingAccuracyPawn stat gets increased by this amount. For reference, the Careful Shooter trait offsets ShootingAccuracyPawn by 5, and Trigger-Happy offsets it by -5.
 
 ### useMannerAimingDelayFactor
 **Type:** bool<br>
