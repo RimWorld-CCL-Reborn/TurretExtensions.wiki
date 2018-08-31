@@ -1,40 +1,32 @@
-**Note:** This section is due for a rewrite since the mini-sniper turret no longer relies on Turret Extensions for its basic functionality, as shooting accuracy is no longer hardcoded.
-
-
-***
-
-
-This section of the document will quickly go through the creation of the XML for the long-ranged turret in TE Turret Expansion, a mod which utilizes the Extended Turret Framework.
+This section of the document will quickly go through the creation of the XML for the Machine Gun Emplacement in TE Turret Expansion, a mod which utilizes the framework extensions offered by Turret Extensions.
 
 ### The Base XML
 First off, we must create the actual turret building ThingDef. For now, we'll do a standard non-TE def which looks like this:
 ```xml
 <ThingDef ParentName="BuildingBase">
-    <defName>TurretGunLongRange</defName>
-    <label>long-ranged turret</label>
-    <description>Precise machining and advanced sensors allow for enhanced ranged capabilities, but still can't be directly controlled. Requires steel to replace its barrel after heavy use.</description>
+    <defName>Turret_MGEmplacement</defName>
+    <label>machine gun emplacement</label>
+    <description>A fixed gun emplacement with a heavy machine gun mounted on top. Lethal, but offers inferior cover to sandbags.</description>
     <thingClass>Building_TurretGun</thingClass>
     <statBases>
-        <MaxHitPoints>70</MaxHitPoints>
+        <MaxHitPoints>250</MaxHitPoints>
         <Flammability>0.7</Flammability>
-        <WorkToBuild>4000</WorkToBuild>
-        <Mass>120</Mass>
-        <Beauty>-20</Beauty>
+        <WorkToBuild>11000</WorkToBuild>
+        <Beauty>-60</Beauty>
     </statBases>
-    <uiIconPath>Things/Building/Security/TurretLongRange_MenuIcon</uiIconPath>
+    <uiIconPath>Things/Building/Security/MachineGunEmplacement_MenuIcon</uiIconPath>
     <uiIconScale>1.80</uiIconScale>
     <constructionSkillPrerequisite>6</constructionSkillPrerequisite>
     <researchPrerequisites>
-        <li>GunTurrets</li>
-        <li>PrecisionRifling</li>
+        <li>GasOperation</li>
     </researchPrerequisites>
-    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>
     <designationCategory>Security</designationCategory>
     <costList>
-        <Steel>90</Steel>
+        <Steel>100</Steel>
         <ComponentIndustrial>6</ComponentIndustrial>
     </costList>
-    <costStuffCount>50</costStuffCount>
+    <costStuffCount>110</costStuffCount>
     <stuffCategories>
         <li>Metallic</li>
     </stuffCategories>
@@ -42,31 +34,23 @@ First off, we must create the actual turret building ThingDef. For now, we'll do
         <li>PlaceWorker_TurretTop</li>
     </placeWorkers>
     <graphicData>
-        <texPath>Things/Building/Security/TurretLongRange</texPath>
-        <graphicClass>Graphic_Single</graphicClass>
-        <drawSize>(3,3)</drawSize>
+        <texPath>Things/Building/Security/MachineGunEmplacement/MachineGunEmplacement</texPath>
+        <graphicClass>Graphic_Multi</graphicClass>
+        <drawSize>(3.5,1.5)</drawSize>
         <damageData>
-            <rect>(0.2,0.2,0.6,0.6)</rect>
+            <cornerTL>Damage/Corner</cornerTL>
+            <cornerTR>Damage/Corner</cornerTR>
+            <cornerBL>Damage/Corner</cornerBL>
+            <cornerBR>Damage/Corner</cornerBR>
         </damageData>
     </graphicData>
-    <minifiedDef>MinifiedThing</minifiedDef>
     <altitudeLayer>Building</altitudeLayer>
-    <stealable>false</stealable>
-    <rotatable>false</rotatable>
     <tickerType>Normal</tickerType>
     <comps>
-        <li Class="CompProperties_Explosive">
-            <explosiveRadius>2.4</explosiveRadius>
-            <explosiveDamageType>Bomb</explosiveDamageType>
-            <chanceNeverExplodeFromDamage>0.2</chanceNeverExplodeFromDamage>
+        <li Class="CompProperties_Mannable">
+            <manWorkType>Violent</manWorkType>
         </li>
         <li Class="CompProperties_Forbiddable"/>
-        <li Class="CompProperties_Power">
-            <compClass>CompPowerTrader</compClass>
-            <basePowerConsumption>120</basePowerConsumption>
-        </li>
-        <li Class="CompProperties_Flickable"/>
-        <li Class="CompProperties_Breakdownable"/>
         <li Class="CompProperties_Refuelable">
             <fuelLabel>Shots until barrel change</fuelLabel>
             <fuelGizmoLabel>Barrel durability</fuelGizmoLabel>
@@ -75,76 +59,73 @@ First off, we must create the actual turret building ThingDef. For now, we'll do
                     <li>Steel</li>
                 </thingDefs>
             </fuelFilter>
-            <fuelCapacity>30</fuelCapacity>
+            <fuelCapacity>300</fuelCapacity>
             <initialFuelPercent>1</initialFuelPercent>
-            <autoRefuelPercent>0.1667</autoRefuelPercent>
+            <autoRefuelPercent>0.25</autoRefuelPercent>
             <showFuelGizmo>true</showFuelGizmo>
-            <atomicFueling>true</atomicFueling>
-            <fuelMultiplier>0.5</fuelMultiplier>
+            <fuelMultiplier>3.75</fuelMultiplier>
             <consumeFuelOnlyWhenUsed>true</consumeFuelOnlyWhenUsed>
             <outOfFuelMessage>Cannot shoot: Needs new barrel</outOfFuelMessage>
             <fuelIconPath>UI/Overlays/Barrel</fuelIconPath>
         </li>
     </comps>
     <passability>PassThroughOnly</passability>
-    <pathCost>50</pathCost>
-    <fillPercent>0.4</fillPercent>
+    <pathCost>70</pathCost>
+    <size>(3,1)</size>
+    <hasInteractionCell>True</hasInteractionCell>
+    <interactionCellOffset>(0,0,-1)</interactionCellOffset>
+    <fillPercent>0.5</fillPercent>
     <castEdgeShadows>true</castEdgeShadows>
     <hasTooltip>true</hasTooltip>
-    <specialDisplayRadius>37</specialDisplayRadius>
-    <thingCategories>
-        <li>BuildingsSecurity</li>
-    </thingCategories>
+    <specialDisplayRadius>30.9</specialDisplayRadius>
     <building>
-        <ai_combatDangerous>true</ai_combatDangerous>
-        <turretGunDef>Gun_TurretLongRange</turretGunDef>
-        <turretBurstCooldownTime>5.15</turretBurstCooldownTime>
-        <turretBurstWarmupTime>1.9</turretBurstWarmupTime>
-        <turretTopGraphicPath>Things/Building/Security/TurretLongRange_Top</turretTopGraphicPath>
+        <turretGunDef>Gun_TurretMGEmplacement</turretGunDef>
+        <turretBurstCooldownTime>3.6</turretBurstCooldownTime>
+        <turretBurstWarmupTime>1.8</turretBurstWarmupTime>
+        <turretTopGraphicPath>Things/Building/Security/MachineGunEmplacement_Top</turretTopGraphicPath>
     </building>
 </ThingDef>
 ```
 ### Utilizing Turret Extensions
-Now that the standard building def has been created for the long-ranged turret, there is one clear problem: the turret only has a per-tile accuracy of 96%. This means that it'll perform poorly at longer distances. However, thanks to TE, this turret's accuracy can be increased which'll make it more effective at its intended optimal distances.
+Now that the standard building def has been created for the machine gun emplacement, it's possible to have it actually utilize the framework extensions offered by Turret Extensions. In this particular building's case, it was given the ``useMannerShootingAccuracy`` and ``useMannerAimingDelayFactor`` properties so that it actually factors in the manning colonist's shooting accuracy and aiming time stats.
 
-In the case of the long-range turret, its per-tile accuracy was increased to 98% which matches a baseline level 14 shooter. The following XML was added at the end of the ThingDef to achieve this:
+The following XML was added to the end of the ThingDef as a result:
 ```xml
     <modExtensions>
         <li Class="TurretExtensions.TurretFrameworkExtension">
-            <shootingAccuracy>0.98</shootingAccuracy>
+            <useMannerShootingAccuracy>true</useMannerShootingAccuracy>
+            <useMannerAimingDelayFactor>true</useMannerAimingDelayFactor>
         </li>
     </modExtensions>
 ```
 
 ### The Final XML
-Now that the accuracy modification has been made, this is what the entire XML for the turret looks like when everything gets tied together:
+Now that the manned turret modifications have been made, this is what the entire XML for the turret looks like when everything gets tied together:
 ```xml
 <ThingDef ParentName="BuildingBase">
-    <defName>TurretGunLongRange</defName>
-    <label>long-ranged turret</label>
-    <description>Precise machining and advanced sensors allow for enhanced ranged capabilities, but still can't be directly controlled. Requires steel to replace its barrel after heavy use.</description>
+    <defName>Turret_MGEmplacement</defName>
+    <label>machine gun emplacement</label>
+    <description>A fixed gun emplacement with a heavy machine gun mounted on top. Lethal, but offers inferior cover to sandbags.</description>
     <thingClass>Building_TurretGun</thingClass>
     <statBases>
-        <MaxHitPoints>70</MaxHitPoints>
+        <MaxHitPoints>250</MaxHitPoints>
         <Flammability>0.7</Flammability>
-        <WorkToBuild>4000</WorkToBuild>
-        <Mass>120</Mass>
-        <Beauty>-20</Beauty>
+        <WorkToBuild>11000</WorkToBuild>
+        <Beauty>-60</Beauty>
     </statBases>
-    <uiIconPath>Things/Building/Security/TurretLongRange_MenuIcon</uiIconPath>
+    <uiIconPath>Things/Building/Security/MachineGunEmplacement_MenuIcon</uiIconPath>
     <uiIconScale>1.80</uiIconScale>
     <constructionSkillPrerequisite>6</constructionSkillPrerequisite>
     <researchPrerequisites>
-        <li>GunTurrets</li>
-        <li>PrecisionRifling</li>
+        <li>GasOperation</li>
     </researchPrerequisites>
-    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>
     <designationCategory>Security</designationCategory>
     <costList>
-        <Steel>90</Steel>
+        <Steel>100</Steel>
         <ComponentIndustrial>6</ComponentIndustrial>
     </costList>
-    <costStuffCount>50</costStuffCount>
+    <costStuffCount>110</costStuffCount>
     <stuffCategories>
         <li>Metallic</li>
     </stuffCategories>
@@ -152,31 +133,23 @@ Now that the accuracy modification has been made, this is what the entire XML fo
         <li>PlaceWorker_TurretTop</li>
     </placeWorkers>
     <graphicData>
-        <texPath>Things/Building/Security/TurretLongRange</texPath>
-        <graphicClass>Graphic_Single</graphicClass>
-        <drawSize>(3,3)</drawSize>
+        <texPath>Things/Building/Security/MachineGunEmplacement/MachineGunEmplacement</texPath>
+        <graphicClass>Graphic_Multi</graphicClass>
+        <drawSize>(3.5,1.5)</drawSize>
         <damageData>
-            <rect>(0.2,0.2,0.6,0.6)</rect>
+            <cornerTL>Damage/Corner</cornerTL>
+            <cornerTR>Damage/Corner</cornerTR>
+            <cornerBL>Damage/Corner</cornerBL>
+            <cornerBR>Damage/Corner</cornerBR>
         </damageData>
     </graphicData>
-    <minifiedDef>MinifiedThing</minifiedDef>
     <altitudeLayer>Building</altitudeLayer>
-    <stealable>false</stealable>
-    <rotatable>false</rotatable>
     <tickerType>Normal</tickerType>
     <comps>
-        <li Class="CompProperties_Explosive">
-            <explosiveRadius>2.4</explosiveRadius>
-            <explosiveDamageType>Bomb</explosiveDamageType>
-            <chanceNeverExplodeFromDamage>0.2</chanceNeverExplodeFromDamage>
+        <li Class="CompProperties_Mannable">
+            <manWorkType>Violent</manWorkType>
         </li>
         <li Class="CompProperties_Forbiddable"/>
-        <li Class="CompProperties_Power">
-            <compClass>CompPowerTrader</compClass>
-            <basePowerConsumption>120</basePowerConsumption>
-        </li>
-        <li Class="CompProperties_Flickable"/>
-        <li Class="CompProperties_Breakdownable"/>
         <li Class="CompProperties_Refuelable">
             <fuelLabel>Shots until barrel change</fuelLabel>
             <fuelGizmoLabel>Barrel durability</fuelGizmoLabel>
@@ -185,63 +158,75 @@ Now that the accuracy modification has been made, this is what the entire XML fo
                     <li>Steel</li>
                 </thingDefs>
             </fuelFilter>
-            <fuelCapacity>30</fuelCapacity>
+            <fuelCapacity>300</fuelCapacity>
             <initialFuelPercent>1</initialFuelPercent>
-            <autoRefuelPercent>0.1667</autoRefuelPercent>
+            <autoRefuelPercent>0.25</autoRefuelPercent>
             <showFuelGizmo>true</showFuelGizmo>
-            <atomicFueling>true</atomicFueling>
-            <fuelMultiplier>0.5</fuelMultiplier>
+            <fuelMultiplier>3.75</fuelMultiplier>
             <consumeFuelOnlyWhenUsed>true</consumeFuelOnlyWhenUsed>
             <outOfFuelMessage>Cannot shoot: Needs new barrel</outOfFuelMessage>
             <fuelIconPath>UI/Overlays/Barrel</fuelIconPath>
         </li>
+        <li Class="TurretExtensions.CompProperties_Upgradable">
+            <costStuffCount>80</costStuffCount>
+            <costList>
+                <ComponentIndustrial>2</ComponentIndustrial>
+            </costList>
+            <researchPrerequisites>
+                <li>GasOperation</li>
+            </researchPrerequisites>
+            <constructionSkillPrerequisite>6</constructionSkillPrerequisite>
+            <MaxHitPointsFactor>1.5</MaxHitPointsFactor>
+            <turretBurstCooldownTimeFactor>0.75</turretBurstCooldownTimeFactor>
+        </li>
     </comps>
     <passability>PassThroughOnly</passability>
-    <pathCost>50</pathCost>
-    <fillPercent>0.4</fillPercent>
+    <pathCost>70</pathCost>
+    <size>(3,1)</size>
+    <hasInteractionCell>True</hasInteractionCell>
+    <interactionCellOffset>(0,0,-1)</interactionCellOffset>
+    <fillPercent>0.5</fillPercent>
     <castEdgeShadows>true</castEdgeShadows>
     <hasTooltip>true</hasTooltip>
-    <specialDisplayRadius>37</specialDisplayRadius>
-    <thingCategories>
-        <li>BuildingsSecurity</li>
-    </thingCategories>
+    <specialDisplayRadius>30.9</specialDisplayRadius>
     <building>
-        <ai_combatDangerous>true</ai_combatDangerous>
-        <turretGunDef>Gun_TurretLongRange</turretGunDef>
-        <turretBurstCooldownTime>5.15</turretBurstCooldownTime>
-        <turretBurstWarmupTime>1.9</turretBurstWarmupTime>
-        <turretTopGraphicPath>Things/Building/Security/TurretLongRange_Top</turretTopGraphicPath>
+        <turretGunDef>Gun_TurretMGEmplacement</turretGunDef>
+        <turretBurstCooldownTime>3.6</turretBurstCooldownTime>
+        <turretBurstWarmupTime>1.8</turretBurstWarmupTime>
+        <turretTopGraphicPath>Things/Building/Security/MachineGunEmplacement_Top</turretTopGraphicPath>
     </building>
     <modExtensions>
         <li Class="TurretExtensions.TurretFrameworkExtension">
-            <shootingAccuracy>0.98</shootingAccuracy>
+            <useMannerShootingAccuracy>true</useMannerShootingAccuracy>
+            <useMannerAimingDelayFactor>true</useMannerAimingDelayFactor>
         </li>
     </modExtensions>
 </ThingDef>
 
 <ThingDef ParentName="BaseBullet">
-    <defName>Bullet_TurretGunLongRange</defName>
-    <label>long-ranged turret bullet</label>
+    <defName>Bullet_TurretMGEmplacement</defName>
+    <label>heavy machine gun bullet</label>
     <graphicData>
         <texPath>Things/Projectile/Bullet_Big</texPath>
         <graphicClass>Graphic_Single</graphicClass>
     </graphicData>
     <projectile>
         <damageDef>Bullet</damageDef>
-        <damageAmountBase>20</damageAmountBase>
-        <speed>100</speed>
+        <damageAmountBase>18</damageAmountBase>
+        <stoppingPower>1.0</stoppingPower>
+        <speed>70</speed>
     </projectile>
 </ThingDef>
 
 <ThingDef ParentName="BaseHumanGun">
-    <defName>Gun_TurretLongRange</defName>
-    <label>long-ranged turret gun</label>
+    <defName>Gun_TurretMGEmplacement</defName>
+    <label>heavy machine gun</label>
     <graphicData>
-        <texPath>Things/Item/Equipment/WeaponRanged/ChargeRifle</texPath>
+        <texPath>Things/Building/Security/MachineGunEmplacement_Top</texPath>
         <graphicClass>Graphic_Single</graphicClass>
     </graphicData>
     <menuHidden>true</menuHidden>
-    <description>High-powered gun attached to a turret.</description>
+    <description>Heavy machine gun mounted on top of a solid object.</description>
     <soundInteract>Interact_Rifle</soundInteract>
     <tradeability>None</tradeability>
     <destroyOnDrop>true</destroyOnDrop>
@@ -249,11 +234,11 @@ Now that the accuracy modification has been made, this is what the entire XML fo
     <statBases>
         <Mass>40</Mass>
         <Flammability>0</Flammability>
-        <AccuracyTouch>0.50</AccuracyTouch>
-        <AccuracyShort>0.80</AccuracyShort>
-        <AccuracyMedium>0.88</AccuracyMedium>
-        <AccuracyLong>0.80</AccuracyLong>
-        <RangedWeapon_Cooldown>0.66</RangedWeapon_Cooldown>
+        <AccuracyTouch>0.44</AccuracyTouch>
+        <AccuracyShort>0.53</AccuracyShort>
+        <AccuracyMedium>0.39</AccuracyMedium>
+        <AccuracyLong>0.22</AccuracyLong>
+        <RangedWeapon_Cooldown>3.6</RangedWeapon_Cooldown>
         <DeteriorationRate>0</DeteriorationRate>
     </statBases>
     <weaponTags Inherit="False">
@@ -263,13 +248,18 @@ Now that the accuracy modification has been made, this is what the entire XML fo
         <li>
             <verbClass>Verb_Shoot</verbClass>
             <hasStandardCommand>true</hasStandardCommand>
-            <defaultProjectile>Bullet_TurretGunLongRange</defaultProjectile>
-            <warmupTime>1.5</warmupTime>
-            <range>36.9</range>
-            <soundCast>Shot_SniperRifle</soundCast>
+            <defaultProjectile>Bullet_TurretMGEmplacement</defaultProjectile>
+            <warmupTime>1.8</warmupTime>
+            <ticksBetweenBurstShots>9</ticksBetweenBurstShots>
+            <burstShotCount>6</burstShotCount>
+            <range>30.9</range>
+            <soundCast>Shot_HeavySMG</soundCast>
             <soundCastTail>GunTail_Heavy</soundCastTail>
             <muzzleFlashScale>9</muzzleFlashScale>
             <consumeFuelPerShot>1</consumeFuelPerShot>
+            <targetParams>
+                <canTargetLocations>true</canTargetLocations>
+            </targetParams>
         </li>
     </verbs>
 </ThingDef>
