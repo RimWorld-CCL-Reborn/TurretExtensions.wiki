@@ -1,6 +1,6 @@
 [Home](https://github.com/XeoNovaDan/TurretExtensions/wiki)
 
-**Documentation**<br>
+**General**<br>
 [Introduction](https://github.com/XeoNovaDan/TurretExtensions/wiki/Introduction)<br>
 [Properties](https://github.com/XeoNovaDan/TurretExtensions/wiki/Properties)<br>
 [An Example](https://github.com/XeoNovaDan/TurretExtensions/wiki/An-Example)
