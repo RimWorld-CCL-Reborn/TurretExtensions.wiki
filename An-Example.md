@@ -167,18 +167,6 @@ Now that the manned turret modifications have been made, this is what the entire
             <outOfFuelMessage>Cannot shoot: Needs new barrel</outOfFuelMessage>
             <fuelIconPath>UI/Overlays/Barrel</fuelIconPath>
         </li>
-        <li Class="TurretExtensions.CompProperties_Upgradable">
-            <costStuffCount>80</costStuffCount>
-            <costList>
-                <ComponentIndustrial>2</ComponentIndustrial>
-            </costList>
-            <researchPrerequisites>
-                <li>GasOperation</li>
-            </researchPrerequisites>
-            <constructionSkillPrerequisite>6</constructionSkillPrerequisite>
-            <MaxHitPointsFactor>1.5</MaxHitPointsFactor>
-            <turretBurstCooldownTimeFactor>0.75</turretBurstCooldownTimeFactor>
-        </li>
     </comps>
     <passability>PassThroughOnly</passability>
     <pathCost>70</pathCost>
@@ -201,67 +189,6 @@ Now that the manned turret modifications have been made, this is what the entire
             <useMannerAimingDelayFactor>true</useMannerAimingDelayFactor>
         </li>
     </modExtensions>
-</ThingDef>
-
-<ThingDef ParentName="BaseBullet">
-    <defName>Bullet_TurretMGEmplacement</defName>
-    <label>heavy machine gun bullet</label>
-    <graphicData>
-        <texPath>Things/Projectile/Bullet_Big</texPath>
-        <graphicClass>Graphic_Single</graphicClass>
-    </graphicData>
-    <projectile>
-        <damageDef>Bullet</damageDef>
-        <damageAmountBase>18</damageAmountBase>
-        <stoppingPower>1.0</stoppingPower>
-        <speed>70</speed>
-    </projectile>
-</ThingDef>
-
-<ThingDef ParentName="BaseHumanGun">
-    <defName>Gun_TurretMGEmplacement</defName>
-    <label>heavy machine gun</label>
-    <graphicData>
-        <texPath>Things/Building/Security/MachineGunEmplacement_Top</texPath>
-        <graphicClass>Graphic_Single</graphicClass>
-    </graphicData>
-    <menuHidden>true</menuHidden>
-    <description>Heavy machine gun mounted on top of a solid object.</description>
-    <soundInteract>Interact_Rifle</soundInteract>
-    <tradeability>None</tradeability>
-    <destroyOnDrop>true</destroyOnDrop>
-    <useHitPoints>false</useHitPoints>
-    <statBases>
-        <Mass>40</Mass>
-        <Flammability>0</Flammability>
-        <AccuracyTouch>0.44</AccuracyTouch>
-        <AccuracyShort>0.53</AccuracyShort>
-        <AccuracyMedium>0.39</AccuracyMedium>
-        <AccuracyLong>0.22</AccuracyLong>
-        <RangedWeapon_Cooldown>3.6</RangedWeapon_Cooldown>
-        <DeteriorationRate>0</DeteriorationRate>
-    </statBases>
-    <weaponTags Inherit="False">
-        <li>TurretGun</li>
-    </weaponTags>
-    <verbs>
-        <li>
-            <verbClass>Verb_Shoot</verbClass>
-            <hasStandardCommand>true</hasStandardCommand>
-            <defaultProjectile>Bullet_TurretMGEmplacement</defaultProjectile>
-            <warmupTime>1.8</warmupTime>
-            <ticksBetweenBurstShots>9</ticksBetweenBurstShots>
-            <burstShotCount>6</burstShotCount>
-            <range>30.9</range>
-            <soundCast>Shot_HeavySMG</soundCast>
-            <soundCastTail>GunTail_Heavy</soundCastTail>
-            <muzzleFlashScale>9</muzzleFlashScale>
-            <consumeFuelPerShot>1</consumeFuelPerShot>
-            <targetParams>
-                <canTargetLocations>true</canTargetLocations>
-            </targetParams>
-        </li>
-    </verbs>
 </ThingDef>
 ```
 
