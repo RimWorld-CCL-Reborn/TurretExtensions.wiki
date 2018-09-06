@@ -58,7 +58,7 @@ To make a turret upgradable, you'd use XML that's similar to the following:
     <!-- Results -->
     <statOffsets></statOffsets>
     <statFactors></statFactors>
-    <graphicData></graphicData> <!-- Affects the turret base -->
+    <graphicData></graphicData>
     <turretTopGraphicPath></turretTopGraphicPath>
     <turretTopDrawSize>2</turretTopDrawSize>
     <turretTopOffset></turretTopOffset>
