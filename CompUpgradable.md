@@ -1,4 +1,6 @@
-Turret Extensions (TE) v1.1 also adds a new comp called 'CompUpgradable', a comp that allows for you to make upgradable turrets, both new and existing. CompUpgradable is best used with TurretFrameworkExtension (I'd recommend [reading here](https://github.com/XeoNovaDan/TurretExtensions/wiki/Introduction) if you haven't already done so) to get the most out of your turrets, but CompUpgradable can also be used without TurretFrameworkExtension.
+Turret Extensions also adds a new comp called ``CompUpgradable``, a comp that allows for you to make upgradable turrets, both new and existing. Just like with most other comps, you define the properties for CompUpgradable via ``CompProperties_Upgradable`` this.
+
+``CompUpgradable`` can be used alongside ``TurretFrameworkExtension`` too, but it'll also function just fine without.
 
 To make a turret upgradable, you'd use XML that's similar to the following:
 
@@ -44,21 +46,28 @@ To make a turret upgradable, you'd use XML that's similar to the following:
     <upgradeWorkFactorStuff>true</upgradeWorkFactorStuff>
     <upgradeFailable>true</upgradeFailable>
     <upgradeSuccessChanceFactor>1</upgradeSuccessChanceFactor>
-    <upgradeFailMajorChanceFactor>2</upgradeFailMajorChanceFactor>
+    <upgradeFailMinorResourcesRecovered>0.5</upgradeFailMinorResourcesRecovered>
+    <upgradeFailMinorResourcesRecovered>0</upgradeFailMinorResourcesRecovered>
     <upgradeFailAlwaysMajor>false</upgradeFailAlwaysMajor>
-    <upgradeFailMajorDmgPctMin>0.1</upgradeFailMajorDmgPctMin>
-    <upgradeFailMajorDmgPctMax>0.5</upgradeFailMajorDmgPctMax>
+    <upgradeFailMajorDmgPctRng>
+        <min>0.1</min>
+        <max>0.5</max>
+    </upgradeFailMajorDmgPctRng>
+    <upgradeFailMajorChanceFactor>2</upgradeFailMajorChanceFactor>
 
     <!-- Results -->
-    <MaxHitPointsFactor>1</MaxHitPointsFactor>
-    <FlammabilityFactor>1</FlammabilityFactor>
-    <ShootingAccuracyTurretOffset>0</ShootingAccuracyTurretOffset>
+    <statOffsets></statOffsets>
+    <statFactors></statFactors>
+    <graphicData></graphicData> <!-- Affects the turret base -->
+    <turretTopGraphicPath></turretTopGraphicPath>
+    <turretTopDrawSize>2</turretTopDrawSize>
+    <turretTopOffset></turretTopOffset>
+    <barrelDurabilityFactor>1</barrelDurabilityFactor>
     <basePowerConsumptionFactor>1</basePowerConsumptionFactor>
-    <turretGunDef></turretGunDef>
     <turretBurstWarmupTimeFactor>1</turretBurstWarmupTimeFactor>
     <turretBurstCooldownTimeFactor>1</turretBurstCooldownTimeFactor>
-    <mannerShootingAccuracyOffsetOffset>0</mannerShootingAccuracyOffsetOffset>
-    <effectiveBarrelDurabilityFactor>1</effectiveBarrelDurabilityFactor>
+    <turretGunDef></turretGunDef>
+    <mannerShootingAccuracyOffsetBonus>0</mannerShootingAccuracyOffsetBonus>
     <canForceAttack>false</upgradedCanForceAttack>
 
     <!-- Destroyed -->
