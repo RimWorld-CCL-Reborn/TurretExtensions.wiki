@@ -1,19 +1,25 @@
 Welcome to the Turret Extensions wiki!
 
-To help you take advantage of the more flexible turret framework, this documentation has been written. This document explains each new property that this framework opens up to XML.
+To help you take advantage of the more flexible turret framework that Turret Extensions v1.2 offers, this documentation has been written. This document explains each new property that this framework opens up to XML.
 
-**General:**
+**1 - Basic Framework Extension:**
 <ul>
-<li><a href=https://github.com/XeoNovaDan/TurretExtensions/wiki/Introduction>Introduction<a></li>
-<li><a href=https://github.com/XeoNovaDan/TurretExtensions/wiki/Properties>Properties<a></li>
-<li><a href=https://github.com/XeoNovaDan/TurretExtensions/wiki/An-Example>An Example<a></li>
+<li><a href=https://github.com/XeoNovaDan/TurretExtensions/wiki/Introduction>1.1 - Introduction<a></li>
+<li><a href=https://github.com/XeoNovaDan/TurretExtensions/wiki/Properties>1.2 - Properties Detailed<a></li>
+<li><a href=https://github.com/XeoNovaDan/TurretExtensions/wiki/An-Example>1.3 - An Example<a></li>
 </ul>
 
-**Upgrades:**
+**2 - Upgradability:**
 <ul>
-<li><a href=https://github.com/XeoNovaDan/TurretExtensions/wiki/CompUpgradable>CompUpgradable<a></li>
-<li><a href=https://github.com/XeoNovaDan/TurretExtensions/wiki/Comp-Properties>Comp Properties<a></li>
-<li><a href=https://github.com/XeoNovaDan/TurretExtensions/wiki/Upgrade-Example>Upgrade Example<a></li>
+<li><a href=https://github.com/XeoNovaDan/TurretExtensions/wiki/CompUpgradable>2.1 - Introduction<a></li>
+<li><a href=https://github.com/XeoNovaDan/TurretExtensions/wiki/Comp-Properties>2.2 - Properties Detailed<a></li>
+<li><a href=https://github.com/XeoNovaDan/TurretExtensions/wiki/Upgrade-Example>2.3 - An Example<a></li>
+</ul>
+
+
+**3 - Miscellaneous:**
+<ul>
+<li><a>3.1 - Smarter Forced Targeting<a></li>
 </ul>
 
 As time progresses, more will likely be added to this framework. It's fairly small right now, but it should still open up plenty of possibilities!
