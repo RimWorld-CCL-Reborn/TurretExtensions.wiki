@@ -1,3 +1,5 @@
+Note: This documentation is currently in the process of being updated for v1.2; much of the information listed here won't be applicable for the current v1.1.4
+
 Welcome to the Turret Extensions wiki!
 
 To help you take advantage of the more flexible turret framework that Turret Extensions v1.2 offers, this documentation has been written. This document explains each new property that this framework opens up to XML.
