@@ -6,16 +6,16 @@ To help you take advantage of the more flexible turret framework that Turret Ext
 
 **1 - Basic Framework Extension:**
 <ul>
-<li><a href=https://github.com/XeoNovaDan/TurretExtensions/wiki/Introduction>1.1 - Introduction<a></li>
-<li><a href=https://github.com/XeoNovaDan/TurretExtensions/wiki/Properties>1.2 - Properties Detailed<a></li>
-<li><a href=https://github.com/XeoNovaDan/TurretExtensions/wiki/An-Example>1.3 - An Example<a></li>
+<li><a href=https://github.com/XeoNovaDan/TurretExtensions/wiki/1.1-Introduction>1.1 - Introduction<a></li>
+<li><a href=https://github.com/XeoNovaDan/TurretExtensions/wiki/1.2-Properties>1.2 - Properties Detailed<a></li>
+<li><a href=https://github.com/XeoNovaDan/TurretExtensions/wiki/1.3-An-Example>1.3 - An Example<a></li>
 </ul>
 
 **2 - Upgradability:**
 <ul>
-<li><a href=https://github.com/XeoNovaDan/TurretExtensions/wiki/CompUpgradable>2.1 - Introduction<a></li>
-<li><a href=https://github.com/XeoNovaDan/TurretExtensions/wiki/Comp-Properties>2.2 - Properties Detailed<a></li>
-<li><a href=https://github.com/XeoNovaDan/TurretExtensions/wiki/Upgrade-Example>2.3 - An Example<a></li>
+<li><a href=https://github.com/XeoNovaDan/TurretExtensions/wiki/2.1-Introduction>2.1 - Introduction<a></li>
+<li><a href=https://github.com/XeoNovaDan/TurretExtensions/wiki/2.2-Properties>2.2 - Properties Detailed<a></li>
+<li><a href=https://github.com/XeoNovaDan/TurretExtensions/wiki/2.3-An-Example>2.3 - An Example<a></li>
 </ul>
 
 
