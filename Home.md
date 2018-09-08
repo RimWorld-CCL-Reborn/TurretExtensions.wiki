@@ -22,4 +22,6 @@ To help you take advantage of the more flexible turret framework that Turret Ext
 <li><a href=https://github.com/RimWorld-CCL-Reborn/TurretExtensions/wiki/3.1-Smarter-Forced-Targeting>3.1 - Smarter Forced Targeting<a></li>
 </ul>
 
+For an example of a mod that utilizes all of the above features to some degree, you can view TE Turret Expansions' XML [**here**](https://github.com/XeoNovaDan/TETurretExpansion).
+
 As time progresses, more will likely be added to this framework. It's fairly small right now, but it should still open up plenty of possibilities!
